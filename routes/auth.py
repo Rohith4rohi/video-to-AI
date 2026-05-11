@@ -15,7 +15,7 @@ auth_bp = Blueprint("auth", __name__)
 
 def make_token(user_id: str) -> str:
     payload = {
-        "userId": user_id,
+        "userId": str(user_id),
         "exp": datetime.now(timezone.utc) + timedelta(days=7),
     }
     return jwt.encode(payload, SECRET_KEY, algorithm="HS256")
